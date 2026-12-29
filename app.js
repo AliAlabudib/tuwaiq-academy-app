@@ -197,7 +197,7 @@
       var old = cur, r = build(id), dur = a && a[2] !== 'I' ? (a[4] || 0.2) : 0; if (old && !fresh && !isBack && old.sid !== id) hist.push([old.sid, old.sc ? old.sc.scrollTop : 0]);
       if (id === START) hist = [];
       var layers = ovs; ovs = []; kill(old); layers.forEach(kill);
-      stage.insertBefore(r, old ? old.nextSibling : null); cur = r; if (pos && r.sc) r.sc.scrollTop = pos;
+      stage.insertBefore(r, old ? old.nextSibling : null); cur = r; if (r.sc) { if (pos) r.sc.scrollTop = pos; else if (S[id].se) r.sc.scrollTop = 9999; }
       paint(id); if (dur && old) r.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur * 1000, easing: 'ease-out' });
       layers.forEach(function (o) { if (dur) o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur * 1000, fill: 'forwards' }); });
       if (old && old.strip && r.strip) {
