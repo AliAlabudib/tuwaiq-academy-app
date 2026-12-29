@@ -140,7 +140,7 @@
     return r;
 
     function hot(root) {
-      (s.wd || []).forEach(function (d, j) { var h = H[d.h] || H.b, w = el('w', h, { left: px(d.r[0]), top: px(d.r[1]), width: px(d.r[2]), height: px(d.r[3]) }); w.def = d; w.root = r; w.gen = 0; img(d.i, w); W[j] = w; });
+      (s.wd || []).forEach(function (d, j) { var h = H[d.h] || H.b, w = el('w', h, { left: px(d.r[0]), top: px(d.r[1]), width: px(d.r[2]), height: px(d.r[3]) }); if (d.c === '617:2991') w.className = 'w as'; w.def = d; w.root = r; w.gen = 0; img(d.i, w); W[j] = w; });
       (s.tx || []).forEach(function (t) {
         var h = H[t[0]] || H.b, R = t[1], one = R[3] < t[3] * 2.1, c = t[5], n = el('t', h), st = n.style; n.v = t[2];
         var wt = /Bold/.test(t[4]) ? (/Semi/.test(t[4]) ? 600 : 700) : /Medium/.test(t[4]) ? 500 : /Light/.test(t[4]) ? 300 : 400;

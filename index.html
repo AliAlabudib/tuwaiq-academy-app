@@ -37,6 +37,12 @@ body{position:fixed;inset:0;font-family:Readex,system-ui,sans-serif}
 img,.b{position:absolute;display:block;pointer-events:none;max-width:none}
 .k{position:absolute;cursor:pointer}
 .w{position:absolute}
+.as img{position:relative;z-index:1}
+.as::before,.as::after{content:'';position:absolute;left:50%;top:50%;border-radius:50%;background:#6a55bd}
+.as::before{width:68%;height:68%;margin:-34% 0 0 -34%;opacity:.16}
+.as::after{width:55.4%;height:55.4%;margin:-27.7% 0 0 -27.7%;opacity:0;animation:as 3.7s cubic-bezier(.2,.6,.3,1) infinite}
+@keyframes as{0%,70%{transform:none;opacity:0}70.1%{opacity:.4}100%{transform:scale(1.74);opacity:0}}
+@media(prefers-reduced-motion:reduce){.as::after{animation:none}}
 .t{position:absolute;pointer-events:none}
 .sheet{position:absolute}
 .dim{position:absolute;inset:0;background:rgba(15,8,36,.5)}
