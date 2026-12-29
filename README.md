@@ -13,6 +13,10 @@ An Arabic first mobile app that brings everything a Tuwaiq Academy user needs in
 | Raneem | UX Design Lead |
 | Ali | UI Design Lead |
 
+## Try the app
+
+A web version of the prototype runs on any phone or computer: https://alialabudib.github.io/tuwaiq-academy-app/ (Arabic, light mode)
+
 ## Live files
 
 These are the working files. The exports in this repository are snapshots of them.
@@ -27,8 +31,8 @@ The research sections of the FigJam team board were copied into the design file,
 
 ## Case study
 
-* [Final design (PDF, 31 slides)](design/04-case-study/final-design/case-study.pdf) and [single slides](design/04-case-study/final-design/slides)
-* [Version with illustrated ideas (PDF)](design/04-case-study/with-ideas/case-study.pdf) and [single slides](design/04-case-study/with-ideas/slides)
+* [Final design (PDF, 32 slides)](design/04-case-study/final-design/case-study.pdf) and [single slides](design/04-case-study/final-design/slides)
+* Earlier version with illustrated ideas, before usability testing: [PDF](design/04-case-study/with-ideas/case-study.pdf) and [single slides](design/04-case-study/with-ideas/slides)
 
 ## Contents
 
@@ -65,8 +69,8 @@ The research sections of the FigJam team board were copied into the design file,
 * [Full app sitemap board](figjam/app-sitemap/app-sitemap.png)
 
 ### 03C · Interaction and evaluation
-* [Individual Nielsen heuristic reviews](design/03c-interaction/01-heuristic-reviews.png) (two reviews so far)
-* Shared issues list: in progress
+* [Individual Nielsen heuristic reviews](design/03c-interaction/01-heuristic-reviews.png) (four reviews, one per team member)
+* [Shared issues list](design/03c-interaction/02-shared-issues.png) (34 issues merged from the four reviews)
 * [Gamification](design/03c-interaction/03-gamification.png)
 
 ### 03D · UI design
@@ -89,7 +93,10 @@ Flows: guest, first launch, new empty account, applicant, current trainee, gradu
 * [Interactive components](design/03e-design-system/06-interactive-components.png)
 
 ### 04 · Deliver
-* Usability testing and handoff: in progress. Results will be added after the test sessions.
+* [Accessibility checks](design/04-testing/01-accessibility-checks.png)
+* [Usability test results](design/04-testing/02-usability-test-results.png) (two unmoderated Maze tests, 5 responses in total, so the results are directional)
+* [Before and after screens](design/04-testing/03-before-after.png) (the new screens have not been tested again yet)
+* Handoff notes: in progress
 
 ### 05 · Team log
 * [Team roles](design/05-team-log/01-team-roles.png)
@@ -98,7 +105,3 @@ Flows: guest, first launch, new empty account, applicant, current trainee, gradu
 
 * Raw interview transcripts and survey responses are not in this repository. The anonymized notes and affinity maps hold participant quotes, so they stay in the live Figma files only.
 * All names and data inside the app screens are fictional.
-
-## Coming next
-
-The app itself may be built and added to this repository later.
