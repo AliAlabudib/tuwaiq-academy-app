@@ -19,8 +19,8 @@ These are the working files. The exports in this repository are snapshots of the
 
 | File | Type | Link |
 |---|---|---|
-| Final Capstone | Figma design file | https://www.figma.com/design/e4IfwGAS7zvvmSOVGv0vUO |
-| Final Capstone | FigJam team board | https://www.figma.com/board/RkAL7fuLEwydA1z9qRag4a/Final-Capstone |
+| Final Capstone | Figma design file | Shared with the reviewers on request |
+| Final Capstone | FigJam team board | Shared with the reviewers on request |
 | Tuwaiq App Sitemap | FigJam board | https://www.figma.com/board/c0F4R7ILvjMPhhbPcebfKp |
 
 The research sections of the FigJam team board were copied into the design file, so their exports live under `design/01-discover` to `design/03b-ux-design`.
@@ -65,8 +65,8 @@ The research sections of the FigJam team board were copied into the design file,
 * [Full app sitemap board](figjam/app-sitemap/app-sitemap.png)
 
 ### 03C · Interaction and evaluation
-* [Individual Nielsen heuristic reviews](design/03c-interaction/01-heuristic-reviews.png)
-* [Shared issues with severity and fixes](design/03c-interaction/02-shared-issues.png)
+* [Individual Nielsen heuristic reviews](design/03c-interaction/01-heuristic-reviews.png) (two reviews so far)
+* Shared issues list: in progress
 * [Gamification](design/03c-interaction/03-gamification.png)
 
 ### 03D · UI design
