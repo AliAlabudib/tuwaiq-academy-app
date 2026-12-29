@@ -99,7 +99,7 @@
       r.card = b; r.dim = dimEl; H.b = b; img(s.i, b); hot(b);
       return r;
     }
-    if (bg) r.style.background = bg;
+    if (bg) r.style.background = s.ob ? s.bc : bg;
     if (glass) {
       var low = !alignMid || !s.i || s.i[2] + s.i[4] > FH - 8, dy = low ? VH - FH : Math.max(10, (VH - s.i[4]) / 2) - s.i[2], g = el('h', r, { transform: 'translateY(' + dy + 'px)' }); H.b = g; img(s.i, g);
       (s.pin || []).forEach(function (p, j) { var q = el('h', g); H['p' + j] = q; img(p.i, q, p.x, p.y); });
