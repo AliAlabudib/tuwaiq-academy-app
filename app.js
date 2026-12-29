@@ -6,11 +6,12 @@
   var theme = document.querySelector('meta[name=theme-color]');
 
   function measure() {
-    var w = innerWidth, h = innerHeight, desk = w / h > 0.75, sw = desk ? Math.min(w, Math.min(h * 0.94, 956) * 440 / 956) : w, sh = desk ? sw * 956 / 440 : h;
+    var w = innerWidth, h = innerHeight, desk = w / h > 0.75, sw = desk ? Math.min(w, Math.min(h * 0.93, 956) * 440 / 956) : w, sh = desk ? sw * 956 / 440 : h;
     k = sw / 440; VH = sh / k;
     sat = desk ? 0 : probe.offsetHeight / k - sabRaw() / k; sab = desk ? 0 : sabRaw() / k;
-    ct = 54 - Math.max(sat, 8); hc = sab > 0 ? 0 : 14;
-    stage.className = desk ? 'desk' : '';
+    ct = desk ? 0 : 54 - Math.max(sat, 8); hc = desk || sab > 0 ? 0 : 14; document.body.classList.toggle('pc', desk);
+    stage.className = desk ? 'desk' : ''; var ph = document.getElementById('phone'); ph.style.display = desk ? 'block' : 'none';
+    if (desk) { var e = 13 * k; ph.style.cssText = 'display:block;left:' + ((w - sw) / 2 - e) + 'px;top:' + ((h - sh) / 2 - e) + 'px;width:' + (sw + 2 * e) + 'px;height:' + (sh + 2 * e) + 'px;border-radius:' + 74 * k + 'px'; }
     stage.style.height = VH + 'px';
     stage.style.transform = 'translate(' + (w - sw) / 2 + 'px,' + (h - sh) / 2 + 'px) scale(' + k + ')';
     document.body.style.background = desk ? '#1b1433' : '';
@@ -76,10 +77,11 @@
     if (id !== D.c && !(D.alt && D.alt[id])) pic = [pic[0], pic[1] * fx, pic[2] * fy, pic[3] * fx, pic[4] * fy];
     var m = img(pic, w); if (id !== D.c) w.style.zIndex = 5;
     var done = function () { old.forEach(function (o) { o.remove(); }); };
-    if (m.decode) m.decode().then(done, done); else done();
+    if (dur > 0.04) { m.style.opacity = 0; var show = function () { m.style.opacity = ''; m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur * 1000, easing: 'linear' }).onfinish = done; }; if (m.decode) m.decode().then(show, show); else show(); }
+    else if (m.decode) m.decode().then(done, done); else done();
     if (!c || !c.hs) return;
     c.hs.forEach(function (h) {
-      if (h[2][0] === 'd') { later(w.root, Math.max(parseFloat(h[2].slice(1)), 0.02), function () { if (w.gen === gen) run(h[3], { w: w, root: w.root }); }); return; }
+      if (h[2][0] === 'd') { later(w.root, Math.max(parseFloat(h[2].slice(1)) + (dur || 0), 0.05), function () { if (w.gen === gen) run(h[3], { w: w, root: w.root }); }); return; }
       if (h[2] !== 'k') return;
       var q = el('k', w, { left: px(h[1][0] * fx), top: px(h[1][1] * fy), width: px(h[1][2] * fx), height: px(h[1][3] * fy) });
       q.onclick = function (e) { e.stopPropagation(); run(h[3], { w: w, root: w.root }); };
@@ -101,7 +103,8 @@
     }
     if (bg) r.style.background = s.ob ? s.bc : bg;
     if (glass) {
-      var low = !alignMid || !s.i || s.i[2] + s.i[4] > FH - 8, dy = low ? VH - FH : Math.max(10, (VH - s.i[4]) / 2) - s.i[2], g = el('h', r, { transform: 'translateY(' + dy + 'px)' }); H.b = g; img(s.i, g);
+      var low = !alignMid || !s.i || s.i[2] + s.i[4] > FH - 8, dy = low ? VH - FH : Math.max(10, (VH - s.i[4]) / 2) - s.i[2], g = el('h', r, { transform: 'translateY(' + dy + 'px)' }); H.b = g; var pic = img(s.i, g);
+      if (!alignMid && pic) { r.insertBefore(el('dim', null), g); if (s.i[2] > 60 && s.i[2] < 700) { pic.style.borderRadius = '28px 28px 0 0'; g.insertBefore(el('b', null, { left: 0, top: px(s.i[2] + 40), width: '440px', height: px(500 - s.i[2]), background: '#fff' }), pic); } }
       (s.pin || []).forEach(function (p, j) { var q = el('h', g); H['p' + j] = q; img(p.i, q, p.x, p.y); });
       hot(r); return r;
     }
