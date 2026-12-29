@@ -97,7 +97,7 @@
     if (!full) {
       var toast = FH < 80, dimEl = null; if (!toast) { dimEl = el('dim', r); dimEl.onclick = function () { closeOv(false, r); }; } else r.style.pointerEvents = 'none';
       var y = toast ? VH - 136 - FH : (VH - FH) / 2; if (over === 'M' && !toast) y = VH - FH - 27;
-      var b = el('sheet', r, { left: px((440 - s.w) / 2), top: px(Math.max(y, 10)), width: px(s.w), height: px(FH), background: bg, borderRadius: px(toast ? 99 : 31.6) });
+      var b = el('sheet', r, { left: px((440 - s.w) / 2), top: px(Math.max(y, 10)), width: px(s.w), height: px(FH), background: bg, borderRadius: px(toast ? 99 : 31.6), boxShadow: '0 14px 40px rgba(26,20,48,.25)' });
       r.card = b; r.dim = dimEl; H.b = b; img(s.i, b); hot(b);
       return r;
     }
