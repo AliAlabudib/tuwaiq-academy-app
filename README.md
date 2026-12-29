@@ -38,7 +38,6 @@ The research sections of the FigJam team board were copied into the design file,
 
 ### 00 · Start here
 * [Start here](design/00-start-here/01-start-here.png)
-* [Project requirements](design/00-start-here/02-project-requirements.png)
 
 ### 01 · Discover
 * [Website analysis](design/01-discover/01-website-analysis.png)
@@ -96,7 +95,7 @@ Flows: guest, first launch, new empty account, applicant, current trainee, gradu
 * [Accessibility checks](design/04-testing/01-accessibility-checks.png)
 * [Usability test results](design/04-testing/02-usability-test-results.png) (two unmoderated Maze tests, 5 responses in total, so the results are directional)
 * [Before and after screens](design/04-testing/03-before-after.png) (the new screens have not been tested again yet)
-* Handoff notes: in progress
+* [Handoff notes for one interaction](design/04-testing/04-handoff-notes.png) (gate code: trigger, states and recovery)
 
 ### 05 · Team log
 * [Team roles](design/05-team-log/01-team-roles.png)
