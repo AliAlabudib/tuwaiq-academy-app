@@ -1,15 +1,19 @@
 /* Plays the exported screens as a real, full-width app: content scrolls, bars stay pinned to the phone's own edges. */
 (function () {
   'use strict';
-  var START = '64:3237', FIRST = '64:3320', stage = document.getElementById('stage'), probe = document.getElementById('probe');
+  var START = '64:3237', FIRST = '64:3320', stage = document.getElementById('stage'), PT = document.getElementById('pt'), PB = document.getElementById('pb'), PV = document.getElementById('pv');
   var S, V, k = 1, VH = 956, sat = 0, sab = 0, ct = 46, hc = 14, cur = null, hist = [], ovs = [], busy = false, loaded = {};
   var theme = document.querySelector('meta[name=theme-color]');
 
+  var UA = navigator.userAgent, installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches || (matchMedia('(display-mode: fullscreen)').matches && !document.fullscreenElement);
+  if (installed && /iPhone|iPod/.test(UA)) document.documentElement.className = 'app';
+  /* the real height: iOS can report one status bar less than what it draws */
+  function tall() { return document.documentElement.className === 'app' ? Math.max(innerHeight, Math.min(PV.offsetHeight, innerHeight + PT.offsetHeight)) : innerHeight; }
   function measure() {
-    var w = innerWidth, h = innerHeight, desk = w / h > 0.75, sw = desk ? Math.min(w, Math.min(h * 0.93, 956) * 440 / 956) : w, sh = desk ? sw * 956 / 440 : h;
+    var w = innerWidth, h = tall(), desk = w / h > 0.75, sw = desk ? Math.min(w, Math.min(h * 0.93, 956) * 440 / 956) : w, sh = desk ? sw * 956 / 440 : h;
     k = sw / 440; VH = sh / k;
-    sat = desk ? 0 : probe.offsetHeight / k - sabRaw() / k; sab = desk ? 0 : sabRaw() / k;
-    ct = desk ? 0 : 54 - Math.max(sat, 8); hc = desk || sab > 0 ? 0 : 14; document.body.classList.toggle('pc', desk);
+    sat = desk ? 0 : PT.offsetHeight / k; sab = desk ? 0 : PB.offsetHeight / k;
+    ct = desk ? 0 : Math.max(0, 54 - Math.max(sat, 8)); hc = desk || sab > 0 ? 0 : 14; document.body.classList.toggle('pc', desk);
     stage.className = desk ? 'desk' : ''; var ph = document.getElementById('phone'); ph.style.display = desk ? 'block' : 'none';
     if (desk) { var e = 13 * k; ph.style.cssText = 'display:block;left:' + ((w - sw) / 2 - e) + 'px;top:' + ((h - sh) / 2 - e) + 'px;width:' + (sw + 2 * e) + 'px;height:' + (sh + 2 * e) + 'px;border-radius:' + 74 * k + 'px'; }
     stage.style.height = VH + 'px';
@@ -17,7 +21,6 @@
     document.body.style.background = desk ? '#1b1433' : '';
     stage.desk = desk;
   }
-  function sabRaw() { return parseFloat(getComputedStyle(probe).paddingBottom) || 0; }
 
   function el(c, p, st) { var e = document.createElement('div'); if (c) e.className = c; if (st) for (var x in st) e.style[x] = st[x]; if (p) p.appendChild(e); return e; }
   function px(n) { return n + 'px'; }
@@ -228,13 +231,18 @@
     o.style.pointerEvents = 'none'; o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).onfinish = function () { o.remove(); };
   }
 
-  var lastW = 0, lastH = 0, rt;
-  addEventListener('resize', function () {
-    clearTimeout(rt); rt = setTimeout(function () {
-      if (innerWidth === lastW && Math.abs(innerHeight - lastH) < 2) return; lastW = innerWidth; lastH = innerHeight; measure();
-      if (cur && cur.sid !== START) { var id = cur.sid, p = cur.sc ? cur.sc.scrollTop : 0; kill(cur); cur.remove(); var r = build(id); stage.insertBefore(r, stage.firstChild); cur = r; if (r.sc) r.sc.scrollTop = p; paint(id); }
-    }, 120);
-  });
+  var last = '', rt;
+  function sizes() { return [innerWidth, Math.round(tall() / 2), PT.offsetHeight, PB.offsetHeight].join(); }
+  function relayout() {
+    if (!S || sizes() === last) return; if (busy) { again(150); return; } last = sizes(); measure();
+    if (cur && cur.sid !== START) { var id = cur.sid, p = cur.sc ? cur.sc.scrollTop : 0; kill(cur); cur.remove(); var r = build(id); stage.insertBefore(r, stage.firstChild); cur = r; if (r.sc) r.sc.scrollTop = p; paint(id); }
+  }
+  function again(t) { clearTimeout(rt); rt = setTimeout(relayout, t); }
+  addEventListener('resize', function () { again(120); });
+  addEventListener('pageshow', function () { again(60); });
+  /* the notch and home bar sizes can arrive after the first paint */
+  if (window.ResizeObserver) { var ro = new ResizeObserver(function () { again(30); }); ro.observe(PT); ro.observe(PB); ro.observe(PV); }
+  [300, 1000, 2500].forEach(function (t) { setTimeout(relayout, t); });
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
   history.replaceState(0, ''); history.pushState(1, '');
   addEventListener('popstate', function () { history.pushState(1, ''); back(); });
@@ -242,7 +250,6 @@
   if (/Android/.test(navigator.userAgent)) addEventListener('click', function f() { removeEventListener('click', f, true); var d = document.documentElement; if (d.requestFullscreen && !matchMedia('(display-mode: standalone)').matches) d.requestFullscreen({ navigationUI: 'hide' }).catch(function () {}); }, true);
 
   /* installing: on the home screen it opens full screen, with no browser bars */
-  var UA = navigator.userAgent, installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches || (matchMedia('(display-mode: fullscreen)').matches && !document.fullscreenElement);
   var iph = /iPhone|iPod/.test(UA) && !/Instagram|Snapchat|FBAN|FBAV|Twitter|TikTok|musical_ly/.test(UA), ask = null, asked = false;
   addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; });
   function seen(v) { try { if (v) localStorage.setItem('inst', 1); return localStorage.getItem('inst'); } catch (e) { return null; } }
@@ -264,7 +271,7 @@
   }
 
   fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
-    S = d.s; V = d.v; lastW = innerWidth; lastH = innerHeight; measure();
+    S = d.s; V = d.v; last = sizes(); measure();
     var q = new URLSearchParams(location.search).get('s'); window.__app = { go: function (i) { go(i, ['n', i, 'I']); }, S: S, V: V, state: function () { return { cur: cur && cur.sid, ovs: ovs.map(function (o) { return o.sid; }), hist: hist.length, VH: VH, busy: busy }; } };
     go(q && S[q] ? q : START, null, true);
     setTimeout(keepAll, 9000);

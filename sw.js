@@ -1,5 +1,5 @@
 /* Keeps the app fast and usable on weak internet. Pictures never change (named by content), so they come from the phone; code and data come from the network first. */
-var C = 'tuwaiq-v1';
+var C = 'tuwaiq-v2';
 self.addEventListener('install', function (e) { self.skipWaiting(); e.waitUntil(caches.open(C).then(function (c) { return c.addAll(['./', 'app.js', 'data.json', 'ar.woff2', 'la.woff2', 'icon.png', 'manifest.json']); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== C; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
