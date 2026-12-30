@@ -198,6 +198,7 @@
       if (id === START) hist = [];
       var layers = ovs; ovs = []; kill(old); layers.forEach(kill);
       stage.insertBefore(r, old ? old.nextSibling : null); cur = r; if (r.sc) { if (pos) r.sc.scrollTop = pos; else if (S[id].se) r.sc.scrollTop = 9999; }
+      if (id === FIRST) setTimeout(offer, 700);
       paint(id); if (dur && old) r.animate([{ opacity: 0 }, { opacity: 1 }], { duration: dur * 1000, easing: 'ease-out' });
       layers.forEach(function (o) { if (dur) o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: dur * 1000, fill: 'forwards' }); });
       if (old && old.strip && r.strip) {
@@ -240,10 +241,33 @@
   /* Android browsers can hide their own bars; iPhone Safari cannot, there "Add to Home Screen" does it. */
   if (/Android/.test(navigator.userAgent)) addEventListener('click', function f() { removeEventListener('click', f, true); var d = document.documentElement; if (d.requestFullscreen && !matchMedia('(display-mode: standalone)').matches) d.requestFullscreen({ navigationUI: 'hide' }).catch(function () {}); }, true);
 
+  /* installing: on the home screen it opens full screen, with no browser bars */
+  var UA = navigator.userAgent, installed = navigator.standalone || matchMedia('(display-mode: standalone)').matches || (matchMedia('(display-mode: fullscreen)').matches && !document.fullscreenElement);
+  var iph = /iPhone|iPod/.test(UA) && !/Instagram|Snapchat|FBAN|FBAV|Twitter|TikTok|musical_ly/.test(UA), ask = null, asked = false;
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; });
+  function seen(v) { try { if (v) localStorage.setItem('inst', 1); return localStorage.getItem('inst'); } catch (e) { return null; } }
+  function offer() {
+    if (asked || installed || stage.desk || !(iph || ask) || seen()) return; asked = true;
+    var b = el('inst', document.body), share = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4M8 10H6.5A1.5 1.5 0 0 0 5 11.5v8A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5v-8a1.5 1.5 0 0 0-1.5-1.5H16"/></svg>', plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+    b.innerHTML = '<div class="shade"></div><div class="card" role="dialog" aria-label="افتحه كتطبيق"><div class="top"><img src="icon.png" alt=""><div><b>افتحه كتطبيق كامل</b><span>بدون متجر وبدون حساب</span></div></div>' +
+      (iph ? '<ol><li><i>' + share + '</i><span>اضغط زر المشاركة <small>إذا ما ظهر لك، تحصله داخل زر النقاط ···</small></span></li><li><i>' + plus + '</i><span>اختر «إضافة إلى الشاشة الرئيسية»</span></li></ol><button class="no main">كمّل هنا</button>' : '<button class="yes main">ثبّت التطبيق</button><button class="no">كمّل هنا</button>') + '</div>';
+    var c = b.querySelector('.card'); c.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' }); b.firstChild.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+    function close() { seen(1); b.style.pointerEvents = 'none'; b.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).onfinish = function () { b.remove(); }; }
+    b.querySelector('.no').onclick = b.firstChild.onclick = close;
+    var y = b.querySelector('.yes'); if (y) y.onclick = function (e) { e.stopPropagation(); ask.prompt(); ask.userChoice.then(close, close); };
+  }
+  if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker.register('sw.js').catch(function () {});
+  /* once installed, every picture is brought in quietly so the app also works without internet */
+  function keepAll() {
+    if (!installed) return; var o = {}; Object.keys(S).forEach(function (id) { pics(id).forEach(function (h) { o[h] = 1; }); }); var q = Object.keys(o), i = 0;
+    (function step() { if (i >= q.length) return; Promise.all(q.slice(i, i += 6).map(function (h) { return fetch('i/' + h + '.webp').catch(function () {}); })).then(function () { setTimeout(step, 60); }); })();
+  }
+
   fetch('data.json').then(function (r) { return r.json(); }).then(function (d) {
     S = d.s; V = d.v; lastW = innerWidth; lastH = innerHeight; measure();
     var q = new URLSearchParams(location.search).get('s'); window.__app = { go: function (i) { go(i, ['n', i, 'I']); }, S: S, V: V, state: function () { return { cur: cur && cur.sid, ovs: ovs.map(function (o) { return o.sid; }), hist: hist.length, VH: VH, busy: busy }; } };
     go(q && S[q] ? q : START, null, true);
+    setTimeout(keepAll, 9000);
     pics(FIRST).concat(pics('64:3334'), pics('64:3348')).forEach(load);
   });
 })();
